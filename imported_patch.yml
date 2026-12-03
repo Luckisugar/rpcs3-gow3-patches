@@ -171,8 +171,8 @@ PPU-4d5c51503a81a327c2a99427390a395b8dcb3767:
         BCUS98111: [ 01.00 ]
         BCJS37001: [ 01.00 ]
     Author: "Luckysugar"
-    Notes: "Kratos's orange item meter does not drop. Covers the Bow of Apollo, the Head of Helios, and the Boots of Hermes. Other characters still spend their own meter."
-    Patch Version: 1.1
+    Notes: "Kratos's orange item meter does not drop. Covers the Bow of Apollo, the Head of Helios, and the Boots of Hermes. Other characters still spend their own meter. 1.1 compared the wrong object, so the skip never fired. Restart the game."
+    Patch Version: 1.2
     Patch:
       - [ be32, 0x00096618, 0x483FDB28 ]
       - [ be32, 0x00494140, 0x816280D0 ]
@@ -184,11 +184,55 @@ PPU-4d5c51503a81a327c2a99427390a395b8dcb3767:
       - [ be32, 0x00494158, 0x816B0404 ]
       - [ be32, 0x0049415C, 0x2C8B0000 ]
       - [ be32, 0x00494160, 0x41860010 ]
-      - [ be32, 0x00494164, 0x816B0004 ]
+      - [ be32, 0x00494164, 0x60000000 ]
       - [ be32, 0x00494168, 0x7C8B1800 ]
       - [ be32, 0x0049416C, 0x41860008 ]
       - [ be32, 0x00494170, 0xD00301B4 ]
       - [ be32, 0x00494174, 0x4BC024A8 ]
+
+  "Fix held buttons":
+    Games:
+      "God of War 3 (God of War III)":
+        BCES00510: [ 01.00 ]
+        BCES00799: [ 01.00 ]
+        BCUS98111: [ 01.00 ]
+        BCJS37001: [ 01.00 ]
+    Author: "Luckysugar"
+    Notes: "1.00 treats an empty pad read as a release. A held button only shows up on the frame it changes, so chests, grabs, the underwater dash, and the power-up bar start and then cancel. Empty reads now keep the last real packet. Restart the game."
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x003C9184, 0x480CB17C ]
+      - [ be32, 0x00494300, 0x7C0802A6 ]
+      - [ be32, 0x00494304, 0xF821FF61 ]
+      - [ be32, 0x00494308, 0xF80100B0 ]
+      - [ be32, 0x0049430C, 0xF8810078 ]
+      - [ be32, 0x00494310, 0xF84100C8 ]
+      - [ be32, 0x00494314, 0x3D800050 ]
+      - [ be32, 0x00494318, 0x818C6044 ]
+      - [ be32, 0x0049431C, 0x800C0000 ]
+      - [ be32, 0x00494320, 0x804C0004 ]
+      - [ be32, 0x00494324, 0x7C0903A6 ]
+      - [ be32, 0x00494328, 0x4E800421 ]
+      - [ be32, 0x0049432C, 0xE8810078 ]
+      - [ be32, 0x00494330, 0x2C030000 ]
+      - [ be32, 0x00494334, 0x40820038 ]
+      - [ be32, 0x00494338, 0x80040000 ]
+      - [ be32, 0x0049433C, 0x2C000000 ]
+      - [ be32, 0x00494340, 0x4082002C ]
+      - [ be32, 0x00494344, 0xA0040006 ]
+      - [ be32, 0x00494348, 0x540B0436 ]
+      - [ be32, 0x0049434C, 0x2C0B0070 ]
+      - [ be32, 0x00494350, 0x4082001C ]
+      - [ be32, 0x00494354, 0x540B073E ]
+      - [ be32, 0x00494358, 0x556B083C ]
+      - [ be32, 0x0049435C, 0x2C0B0000 ]
+      - [ be32, 0x00494360, 0x4182000C ]
+      - [ be32, 0x00494364, 0x91640000 ]
+      - [ be32, 0x00494368, 0x38600000 ]
+      - [ be32, 0x0049436C, 0xE80100B0 ]
+      - [ be32, 0x00494370, 0x7C0803A6 ]
+      - [ be32, 0x00494374, 0x382100A0 ]
+      - [ be32, 0x00494378, 0x4E800020 ]
 
   "Infinite Double Jump":
     Games:
@@ -256,3 +300,134 @@ PPU-4d5c51503a81a327c2a99427390a395b8dcb3767:
       - [ be32, 0x004940E8, 0xC001FFE4 ]
       - [ be32, 0x004940EC, 0xEC21002A ]
       - [ be32, 0x004940F0, 0x4BBDE2F4 ]
+
+# God of War HD 01.00. Infinite magic and infinite health.
+# PPU-a991fd08acbc0262bfc4cca1a60619d758620565
+# The 4.4 lifesteal logger is gone. Fully quit RPCS3 before the next boot.
+# No item meter in this game. Rage is not hooked.
+PPU-a991fd08acbc0262bfc4cca1a60619d758620565:
+  "Infinite Magic":
+    Games:
+      "God of War: HD":
+        BCUS98229: [ 01.00 ]
+        NPUA80490: [ 01.00 ]
+    Author: "Luckysugar"
+    Notes: "Kratos only. Each player update copies magic max (+0x41D4) over the pool (+0x41D0) when max is above zero, and the channel drain at +0x78 is skipped when that object is Kratos. Enemies still drain. A max of zero leaves the pool alone. Fully quit RPCS3. Not playtested."
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x000264B8, 0x48494238 ]
+      - [ be32, 0x004BA6F0, 0x83828380 ]
+      - [ be32, 0x004BA6F4, 0x2C1C0000 ]
+      - [ be32, 0x004BA6F8, 0x41820018 ]
+      - [ be32, 0x004BA6FC, 0xC01C41D4 ]
+      - [ be32, 0x004BA700, 0xC1A28CF0 ]
+      - [ be32, 0x004BA704, 0xFC006800 ]
+      - [ be32, 0x004BA708, 0x40810008 ]
+      - [ be32, 0x004BA70C, 0xD01C41D0 ]
+      - [ be32, 0x004BA710, 0x4BB6BDAC ]
+      - [ be32, 0x00072AEC, 0x48447C28 ]
+      - [ be32, 0x004BA714, 0x9141FFF8 ]
+      - [ be32, 0x004BA718, 0x81428380 ]
+      - [ be32, 0x004BA71C, 0x2C0A0000 ]
+      - [ be32, 0x004BA720, 0x41820040 ]
+      - [ be32, 0x004BA724, 0x7C0AF800 ]
+      - [ be32, 0x004BA728, 0x41820044 ]
+      - [ be32, 0x004BA72C, 0x814A4214 ]
+      - [ be32, 0x004BA730, 0x2C0A0000 ]
+      - [ be32, 0x004BA734, 0x4182002C ]
+      - [ be32, 0x004BA738, 0x7C0AF800 ]
+      - [ be32, 0x004BA73C, 0x41820030 ]
+      - [ be32, 0x004BA740, 0x814A0030 ]
+      - [ be32, 0x004BA744, 0x2C0A0000 ]
+      - [ be32, 0x004BA748, 0x41820018 ]
+      - [ be32, 0x004BA74C, 0x7C0AF800 ]
+      - [ be32, 0x004BA750, 0x4182001C ]
+      - [ be32, 0x004BA754, 0x394A0004 ]
+      - [ be32, 0x004BA758, 0x7C0AF800 ]
+      - [ be32, 0x004BA75C, 0x41820010 ]
+      - [ be32, 0x004BA760, 0x8141FFF8 ]
+      - [ be32, 0x004BA764, 0xD1BF0078 ]
+      - [ be32, 0x004BA768, 0x4BBB8388 ]
+      - [ be32, 0x004BA76C, 0x8141FFF8 ]
+      - [ be32, 0x004BA770, 0x4BBB8380 ]
+  "Infinite Health":
+    Games:
+      "God of War: HD":
+        BCUS98229: [ 01.00 ]
+        NPUA80490: [ 01.00 ]
+    Author: "Luckysugar"
+    Notes: "Kratos only. Writes 10000 into his health float (+0x28) when that float is 0 or already a positive value up to 10000. The actor chain is player+0x4214, then +0x30, then +4. A negative or huge value is left alone. Enemies are not written. Fully quit RPCS3. Not playtested."
+    Patch Version: 1.0
+    Patch:
+      - [ be32, 0x000264E4, 0x48494290 ]
+      - [ be32, 0x004BA774, 0x807C4214 ]
+      - [ be32, 0x004BA778, 0x2C030000 ]
+      - [ be32, 0x004BA77C, 0x4182004C ]
+      - [ be32, 0x004BA780, 0x81430030 ]
+      - [ be32, 0x004BA784, 0x2C0A0000 ]
+      - [ be32, 0x004BA788, 0x41820040 ]
+      - [ be32, 0x004BA78C, 0x394A0004 ]
+      - [ be32, 0x004BA790, 0xC18A0028 ]
+      - [ be32, 0x004BA794, 0xC1A28CF0 ]
+      - [ be32, 0x004BA798, 0xFC0C6800 ]
+      - [ be32, 0x004BA79C, 0x4182001C ]
+      - [ be32, 0x004BA7A0, 0x41800028 ]
+      - [ be32, 0x004BA7A4, 0x3D60004B ]
+      - [ be32, 0x004BA7A8, 0x616BA7CC ]
+      - [ be32, 0x004BA7AC, 0xC00B0000 ]
+      - [ be32, 0x004BA7B0, 0xFC0C0000 ]
+      - [ be32, 0x004BA7B4, 0x41810014 ]
+      - [ be32, 0x004BA7B8, 0x3D60004B ]
+      - [ be32, 0x004BA7BC, 0x616BA7CC ]
+      - [ be32, 0x004BA7C0, 0xC00B0000 ]
+      - [ be32, 0x004BA7C4, 0xD00A0028 ]
+      - [ be32, 0x004BA7C8, 0x4BB6BD20 ]
+      - [ be32, 0x004BA7CC, 0x461C4000 ]
+
+# God of War II HD 01.00. Same ELF from the collection disc or the split game.
+# PPU-05408beac1c24af97899a302f13c2692dbf73bd2
+# Hook is the fsubs at 0x540B4, while f1 is still the damage. The store at 0x540CC is too late.
+# Kratos is [r2-0x7E48]+0x4D20. Health is *(actor+0x2C)+4, HP float +0x28.
+# Magic pool is player+0x4CE0, full value +0x4CE4.
+PPU-05408beac1c24af97899a302f13c2692dbf73bd2:
+  "Lifesteal":
+    Games:
+      "God of War: II HD":
+        BCUS98229: [ 01.00 ]
+        NPUA80491: [ 01.00 ]
+    Author: "Luckysugar"
+    Notes: "A hit on anyone but Kratos adds that damage to his HP and a quarter of it to the magic pool at player+0x4CE0, clamped to +0x4CE4. Spell costs are checked against that pool. HP is not clamped. Hits on Kratos and zero-damage hits are ignored. A max of zero leaves magic alone. Fully quit RPCS3 and enable only this patch. Not playtested."
+    Patch Version: 2.0
+    Patch:
+      - [ be32, 0x000540B4, 0x484A8F4C ]
+      - [ be32, 0x004FD000, 0x816281B8 ]
+      - [ be32, 0x004FD004, 0x2C0B0000 ]
+      - [ be32, 0x004FD008, 0x4182006C ]
+      - [ be32, 0x004FD00C, 0x814B4D20 ]
+      - [ be32, 0x004FD010, 0x280A1000 ]
+      - [ be32, 0x004FD014, 0x41800060 ]
+      - [ be32, 0x004FD018, 0x812A002C ]
+      - [ be32, 0x004FD01C, 0x28091000 ]
+      - [ be32, 0x004FD020, 0x41800054 ]
+      - [ be32, 0x004FD024, 0x39290004 ]
+      - [ be32, 0x004FD028, 0x7C1F4800 ]
+      - [ be32, 0x004FD02C, 0x41820048 ]
+      - [ be32, 0x004FD030, 0xC1828D74 ]
+      - [ be32, 0x004FD034, 0xFC016000 ]
+      - [ be32, 0x004FD038, 0x4081003C ]
+      - [ be32, 0x004FD03C, 0xC1690028 ]
+      - [ be32, 0x004FD040, 0xED6B082A ]
+      - [ be32, 0x004FD044, 0xD1690028 ]
+      - [ be32, 0x004FD048, 0xC16B4CE0 ]
+      - [ be32, 0x004FD04C, 0xC1428C30 ]
+      - [ be32, 0x004FD050, 0xED4102B2 ]
+      - [ be32, 0x004FD054, 0xED6B502A ]
+      - [ be32, 0x004FD058, 0xC14B4CE4 ]
+      - [ be32, 0x004FD05C, 0xFC0A6000 ]
+      - [ be32, 0x004FD060, 0x40810014 ]
+      - [ be32, 0x004FD064, 0xFC0B5000 ]
+      - [ be32, 0x004FD068, 0x40810008 ]
+      - [ be32, 0x004FD06C, 0xFD605090 ]
+      - [ be32, 0x004FD070, 0xD16B4CE0 ]
+      - [ be32, 0x004FD074, 0xEC000828 ]
+      - [ be32, 0x004FD078, 0x4BB57040 ]
